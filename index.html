@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+</head>
+<body class="theme-default">
+    <div class="theme-selector">
+        <button onclick="changeTheme('theme-default')">Padrão</button>
+        <button onclick="changeTheme('theme-matrix')">Matrix</button>
+        <button onclick="changeTheme('theme-barbie')">Barbie</button>
+    </div>
+
+    <div class="container">
+        <!-- FORMULÁRIO DE LOGIN -->
+        <div class="form-box login">
+            <h2>Bem-vindo de volta!</h2>
+            <form id="loginForm">
+                <div class="input-box">
+                    <!-- ADICIONADO ID AQUI -->
+                    <input type="email" id="login-email" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <!-- ADICIONADO ID AQUI -->
+                    <input type="password" id="login-senha" required>
+                    <label>Senha</label>
+                </div>
+                <button type="submit" class="btn">Entrar</button>
+                <div class="toggle-link">
+                    <p>Não tem conta? <a href="#" onclick="toggleForm()">Cadastre-se</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <div class="form-box register" style="display: none;">
+            <h2>Crie sua conta</h2>
+            <form id="registerForm">
+                <div class="input-box">
+                    <!-- ADICIONADO ID AQUI -->
+                    <input type="text" id="reg-nome" required>
+                    <label>Nome</label>
+                </div>
+                <div class="input-box">
+                    <!-- ADICIONADO ID AQUI -->
+                    <input type="email" id="reg-email" required>
+                    <label>Email</label>
+                </div>
+                <div class="input-box">
+                    <!-- ADICIONADO ID AQUI -->
+                    <input type="password" id="reg-senha" required>
+                    <label>Senha</label>
+                </div>
+                <button type="submit" class="btn">Cadastrar</button>
+                <div class="toggle-link">
+                    <p>Já tem conta? <a href="#" onclick="toggleForm()">Faça Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

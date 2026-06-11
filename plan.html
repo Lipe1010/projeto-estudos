@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Criar Plano</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="plan-style.css">
+</head>
+<body class="theme-default">
+    <div class="theme-selector">
+        <button onclick="changeTheme('theme-default')">Padrão</button>
+        <button onclick="changeTheme('theme-matrix')">Matrix</button>
+        <button onclick="changeTheme('theme-barbie')">Barbie</button>
+    </div>
+
+    <div class="container plan-container">
+        <!-- Seção do Formulário -->
+        <div id="form-section">
+            <h2>Monte seu Plano Perfeito 🚀</h2>
+            <form id="quizForm">
+                
+                <div class="question-group">
+                    <label>1. Qual o seu principal objetivo?</label>
+                    <select id="q1" required>
+                        <option value="">Selecione...</option>
+                        <option value="Enem">ENEM / Vestibular</option>
+                        <option value="Concurso">Concurso Público</option>
+                        <option value="Faculdade">Faculdade</option>
+                        <option value="Idiomas">Aprender Idiomas</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>2. Quantas horas por dia você tem livres?</label>
+                    <select id="q2" required>
+                        <option value="">Selecione...</option>
+                        <option value="1-2">1 a 2 horas</option>
+                        <option value="3-4">3 a 4 horas</option>
+                        <option value="5+">5 horas ou mais</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>3. Em qual turno você é mais produtivo?</label>
+                    <select id="q3" required>
+                        <option value="">Selecione...</option>
+                        <option value="Manhã">Manhã</option>
+                        <option value="Tarde">Tarde</option>
+                        <option value="Noite">Noite</option>
+                        <option value="Madrugada">Madrugada</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>4. Qual seu método de aprendizado favorito?</label>
+                    <select id="q4">
+                        <option value="Vídeo">Vídeo-aulas</option>
+                        <option value="Leitura">Leitura de PDFs/Livros</option>
+                        <option value="Prática">Fazer muitos exercícios</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>5. Qual sua maior dificuldade hoje?</label>
+                    <select id="q5">
+                        <option value="Foco">Falta de concentração</option>
+                        <option value="Organização">Não sei por onde começar</option>
+                        <option value="Procrastinação">Adiar os estudos</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>6. Quantos dias na semana quer estudar?</label>
+                    <input type="number" id="q6" min="1" max="7" value="5" required>
+                </div>
+
+                <div class="question-group">
+                    <label>7. Você trabalha atualmente?</label>
+                    <select id="q7">
+                        <option value="Não">Não</option>
+                        <option value="Meio">Sim, meio período</option>
+                        <option value="Integral">Sim, tempo integral</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>8. Como é sua relação com Exatas?</label>
+                    <select id="q8">
+                        <option value="Boa">Tenho facilidade</option>
+                        <option value="Média">Dá pra levar</option>
+                        <option value="Ruim">Tenho muita dificuldade</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>9. Como é sua relação com Humanas?</label>
+                    <select id="q9">
+                        <option value="Boa">Tenho facilidade</option>
+                        <option value="Média">Dá pra levar</option>
+                        <option value="Ruim">Tenho muita dificuldade</option>
+                    </select>
+                </div>
+
+                <div class="question-group">
+                    <label>10. Gosta de usar o método Pomodoro (pausas curtas)?</label>
+                    <select id="q10">
+                        <option value="Sim">Sim, adoro</option>
+                        <option value="Não">Não, prefiro estudar direto</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Gerar Meu Plano Mágico ✨</button>
+            </form>
+        </div>
+
+        <!-- Seção de Carregamento -->
+        <div id="loading-section" style="display: none; text-align: center;">
+            <h2 class="pulsing-text">Analisando seu perfil... 🧠</h2>
+            <p>Cruzando dados para criar o melhor cronograma possível.</p>
+        </div>
+
+        <!-- Seção do Resultado -->
+        <!-- Seção do Resultado (Onde o plano aparece e é editado) -->
+        <div id="result-section" style="display: none;">
+            <h2>Seu Plano de Estudos Real🎯</h2>
+            <p style="font-size: 14px; margin-bottom: 15px; opacity: 0.8;">
+                <em>Dica: Você pode clicar no texto abaixo e alterar o que quiser!</em>
+            </p>
+            
+            <!-- A mágica acontece aqui: contenteditable permite edição! -->
+            <div id="generated-plan" class="editable-plan" contenteditable="true">
+                <!-- O JS vai preencher isso automaticamente puxando da Neon ou gerando novo -->
+            </div>
+
+            <!-- Botão principal para salvar modificações -->
+            <button id="btn-salvar-plano" class="btn" style="margin-top: 20px;">Salvar Alterações</button>
+            
+            <!-- Botão para o caso do usuário querer descartar o atual e abrir o formulário do quiz de novo -->
+            <button onclick="forcarNovoQuiz()" class="btn" style="margin-top: 10px; background: transparent; border: 1px solid var(--accent-color); color: var(--text-color);">Gerar Outro Plano (Refazer Quiz)</button>
+            
+            <a href="home.html" style="display: block; margin-top: 15px; text-align: center; color: var(--accent-color); text-decoration: none;">Voltar para o Início</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="plan-script.js"></script>
+</body>
+</html>

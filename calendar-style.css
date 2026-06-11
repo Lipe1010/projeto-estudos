@@ -1,0 +1,174 @@
+.calendar-container {
+    width: 950px;
+    max-width: 95vw;
+    display: flex;
+    gap: 30px;
+    padding: 30px;
+}
+
+/* Coluna Calendário */
+.calendar-wrapper {
+    flex: 1.5;
+    background: rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.nav-btn {
+    background: var(--glass-bg);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-btn:hover {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--accent-color);
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.calendar-day:hover, .calendar-day.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(255,255,255,0.1);
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+/* Bolinhas de tarefas no dia do calendário */
+.day-dots {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+    bottom: 6px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(20,20,20,0.5);
+}
+
+/* Coluna Lateral (Sidebar) */
+.sidebar-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.task-form-box, .day-tasks-box {
+    background: rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.3);
+    color: var(--text-color);
+    outline: none;
+}
+
+/* Seleção de cores redondinhas */
+.tag-selection {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-pickers {
+    display: flex;
+    gap: 8px;
+}
+
+.color-pickers input { display: none; }
+.color-pickers label {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-block;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.color-pickers input:checked + label {
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+.btn-add { height: 38px; font-size: 14px; }
+
+/* Lista de tarefas renderizadas abaixo do form */
+.tasks-list {
+    max-height: 180px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.task-item {
+    background: rgba(255,255,255,0.06);
+    border-left: 5px solid var(--dot-color);
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.task-item h4 { margin-bottom: 3px; font-size: 0.95em; }
+.task-item p { font-size: 0.85em; opacity: 0.8; }

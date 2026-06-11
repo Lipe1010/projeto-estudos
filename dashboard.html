@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Mural de Desempenho</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard-style.css">
+    <!-- Chart.js para os gráficos interativos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-default">
+    <div class="theme-selector">
+        <button onclick="changeTheme('theme-default')">Padrão</button>
+        <button onclick="changeTheme('theme-matrix')">Matrix</button>
+        <button onclick="changeTheme('theme-barbie')">Barbie</button>
+    </div>
+
+    <div class="container dashboard-container">
+        <!-- CABEÇALHO GAMIFICADO -->
+        <header class="dash-header">
+            <div class="profile-summary">
+                <h2>Seu Mural de Desempenho 🏆</h2>
+                <p>Transforme esforço em evolução.</p>
+            </div>
+            <!-- Sistema de Level e XP -->
+            <div class="level-box">
+                <div class="level-badge">LVL <span id="user-level">1</span></div>
+                <div class="xp-progress-wrapper">
+                    <span class="xp-text"><span id="current-xp">0</span> / <span id="next-level-xp">100</span> XP</span>
+                    <div class="xp-bar">
+                        <div id="xp-fill" class="xp-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CARDS DE ESTATÍSTICAS RÁPIDAS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Tarefas Criadas</h3>
+                <p id="stat-total-tasks">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Dias de Foco</h3>
+                <p id="stat-streak">5 🔥</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pontuação Total</h3>
+                <p id="stat-total-points">0 pts</p>
+            </div>
+        </div>
+
+        <!-- ÁREA DE GRÁFICOS E CONQUISTAS -->
+        <div class="dash-content-layout">
+            <!-- Coluna do Gráfico -->
+            <div class="chart-wrapper">
+                <h3>Foco por Matéria (Tarefas Agendadas)</h3>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Coluna do Mural de Medalhas -->
+            <div class="achievements-wrapper">
+                <h3>Suas Conquistas 🏅</h3>
+                <div class="badges-grid">
+                    <div class="badge-card locked" id="badge-welcome">
+                        <div class="badge-icon">🚀</div>
+                        <h4>Primeiro Passo</h4>
+                        <p>Criou sua conta no StudyFlow.</p>
+                    </div>
+                    <div class="badge-card locked" id="badge-starter">
+                        <div class="badge-icon">📚</div>
+                        <h4>Iniciante Dedicado</h4>
+                        <p>Adicionou 3 ou mais tarefas no calendário.</p>
+                    </div>
+                    <div class="badge-card locked" id="badge-master">
+                        <div class="badge-icon">⚡</div>
+                        <h4>Mestre do Planejamento</h4>
+                        <p>Adicionou 10 ou mais tarefas no calendário.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard-script.js"></script>
+</body>
+</html>

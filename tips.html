@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Dicas de Ouro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tips-style.css">
+</head>
+<body class="theme-default">
+    <div class="theme-selector">
+        <button onclick="changeTheme('theme-default')">Padrão</button>
+        <button onclick="changeTheme('theme-matrix')">Matrix</button>
+        <button onclick="changeTheme('theme-barbie')">Barbie</button>
+    </div>
+
+    <div class="container tips-container">
+        <header class="tips-header">
+            <h2>Dicas de Ouro 💡</h2>
+            <p>Filtre pelos conteúdos que você mais precisa revisar agora.</p>
+        </header>
+
+        <!-- Barra de Filtros -->
+        <div class="filters-bar">
+            <div class="filter-group">
+                <label>Matéria:</label>
+                <select id="filter-materia">
+                    <option value="Todas">Todas as Matérias</option>
+                    <option value="Matemática">Matemática</option>
+                    <option value="Português">Português</option>
+                    <option value="História">História</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Assunto:</label>
+                <select id="filter-assunto">
+                    <option value="Todos">Todos os Assuntos</option>
+                    <!-- O JavaScript vai preencher isso dinamicamente -->
+                </select>
+            </div>
+        </div>
+
+        <!-- Grid de Cards de Dicas -->
+        <div id="tips-grid" class="tips-grid">
+            <!-- Os cards serão injetados aqui pelo JavaScript -->
+        </div>
+    </div>
+
+    <script src="tips-script.js"></script>
+</body>
+</html>

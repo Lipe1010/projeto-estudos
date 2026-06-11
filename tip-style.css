@@ -1,0 +1,132 @@
+/* Container mais largo para o mural de dicas */
+.tips-container {
+    width: 900px;
+    max-width: 95vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.tips-container::-webkit-scrollbar { width: 8px; }
+.tips-container::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }
+
+.tips-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tips-header p {
+    opacity: 0.8;
+}
+
+/* Barra de Filtros */
+.filters-bar {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.filter-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    font-size: 0.9em;
+    color: var(--accent-color);
+}
+
+.filter-group select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--text-color);
+    outline: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-group select:focus {
+    border-color: var(--accent-color);
+}
+
+.filter-group select option {
+    background: #222;
+    color: #fff;
+}
+
+/* Grid de Cards */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* O Card Mágico */
+.tip-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.tip-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Badges (Rótulos) */
+.card-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    font-size: 0.75em;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--accent-color);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-assunto {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--text-color);
+}
+
+.tip-card h3 {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.tip-card p {
+    font-size: 0.95em;
+    line-height: 1.5;
+    opacity: 0.9;
+    flex-grow: 1; /* Faz o texto empurrar o resto pro fundo se o card for maior */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

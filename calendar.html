@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Calendário</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calendar-style.css">
+</head>
+<body class="theme-default">
+    <div class="theme-selector">
+        <button onclick="changeTheme('theme-default')">Padrão</button>
+        <button onclick="changeTheme('theme-matrix')">Matrix</button>
+        <button onclick="changeTheme('theme-barbie')">Barbie</button>
+    </div>
+
+    <div class="container calendar-container">
+        <!-- COLUNA DA ESQUERDA: O Calendário -->
+        <div class="calendar-wrapper">
+            <div class="calendar-header">
+                <button id="prev-month" class="nav-btn">&lt;</button>
+                <h2 id="month-year-display">Janeiro 2026</h2>
+                <button id="next-month" class="nav-btn">&gt;</button>
+            </div>
+            
+            <div class="weekdays">
+                <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+            </div>
+            
+            <div id="calendar-days" class="calendar-days">
+                <!-- Injetado via JS -->
+            </div>
+        </div>
+
+        <!-- COLUNA DA DIREITA: Formulário e Lista do Dia -->
+        <div class="sidebar-wrapper">
+            <div class="task-form-box">
+                <h3>Nova Tarefa 📝</h3>
+                <form id="task-form">
+                    <div class="form-group">
+                        <input type="text" id="task-materia" placeholder="Ex: Matemática" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="date" id="task-date" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="task-desc" placeholder="Breve descrição da tarefa..." rows="2" required></textarea>
+                    </div>
+                    <div class="form-group tag-selection">
+                        <label>Cor da Tag:</label>
+                        <div class="color-pickers">
+                            <input type="radio" name="tag-color" value="#ff4757" id="c1" checked><label for="c1" style="background:#ff4757;"></label>
+                            <input type="radio" name="tag-color" value="#2ed573" id="c2"><label for="c2" style="background:#2ed573;"></label>
+                            <input type="radio" name="tag-color" value="#1e90ff" id="c3"><label for="c3" style="background:#1e90ff;"></label>
+                            <input type="radio" name="tag-color" value="#ffa502" id="c4"><label for="c4" style="background:#ffa502;"></label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-add">Adicionar</button>
+                </form>
+            </div>
+
+            <div class="day-tasks-box">
+                <h3 id="selected-day-title">Tarefas do Dia</h3>
+                <div id="tasks-list" class="tasks-list">
+                    <!-- Injetado via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="calendar-script.js"></script>
+</body>
+</html>

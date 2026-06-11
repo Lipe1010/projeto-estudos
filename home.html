@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Evolua Seus Estudos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-style.css">
+</head>
+<body class="theme-default">
+    <!-- Seletor de Temas para manter a identidade -->
+    <div class="theme-selector">
+        <button onclick="changeTheme('theme-default')">Padrão</button>
+        <button onclick="changeTheme('theme-matrix')">Matrix</button>
+        <button onclick="changeTheme('theme-barbie')">Barbie</button>
+    </div>
+
+    <!-- NAVBAR (Barra de Navegação Superior) -->
+    <nav class="navbar">
+        <div class="logo">Study<span>Flow</span>.</div>
+        <div class="nav-links">
+            <a href="plan.html" class="btn-nav">Plano de Estudos 📋</a>
+            <a href="calendar.html" class="btn-nav">Calendário 🗓️</a>
+            <a href="tips.html" class="btn-nav">Dicas de Estudo 💡</a>
+            <a href="dashboard.html" class="btn-nav">Dashboard 📊</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Seção Principal) -->
+    <main class="hero-section">
+        <div class="hero-content">
+            <span class="badge-welcome">🚀 O Futuro da Organização</span>
+            <h1>Transforme sua rotina de estudos em uma <span class="gradient-text">Jornada Lendária</span></h1>
+            <p>Esqueça cronogramas chatos e planilhas confusas. Crie planos inteligentes baseados na sua mente, ganhe pontos, desbloqueie medalhas e domine seus objetivos.</p>
+            
+            <div class="hero-buttons">
+                <a href="#recursos" class="btn-secondary">Explorar Recursos ➡️</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- SEÇÃO DE RECURSOS (Grid de Funcionalidades) -->
+    <section id="recursos" class="features-section">
+        <h2 class="section-title">Tudo o que você precisa em um só lugar</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Plano Mágico 10Q</h3>
+                <p>Responda 10 perguntas rápidas sobre seu perfil e gere um cronograma adaptável instantaneamente.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Calendário Inteligente</h3>
+                <p>Organize suas tarefas diárias com etiquetas coloridas e nunca mais perca um prazo importante.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Dicas de Ouro</h3>
+                <p>Acesse macetes rápidos de estudo com filtros dinâmicos de matéria e assunto direto na tela.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Mural Gamificado</h3>
+                <p>Ganhe XP por cumprir deveres, suba de nível e acompanhe sua evolução em gráficos de alta performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mantém a troca de temas integrada
+        function changeTheme(themeName) {
+            document.body.className = themeName;
+        }
+    </script>
+</body>
+</html>

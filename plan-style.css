@@ -1,0 +1,88 @@
+/* Extensão do estilo base para a página de planejamento */
+
+.plan-container {
+    width: 600px; /* Mais largo para caber as perguntas */
+    max-height: 90vh;
+    overflow-y: auto; /* Adiciona rolagem se a tela for pequena */
+}
+
+/* Customizando a barra de rolagem para combinar com o tema */
+.plan-container::-webkit-scrollbar {
+    width: 8px;
+}
+.plan-container::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 10px;
+}
+
+.question-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.question-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.question-group select, 
+.question-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-color);
+    font-size: 1em;
+    outline: none;
+    transition: 0.3s;
+}
+
+.question-group select option {
+    background: #333; /* Fundo escuro para opções nativas */
+    color: #fff;
+}
+
+.question-group select:focus, 
+.question-group input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.pulsing-text {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.editable-plan {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px dashed var(--accent-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: left;
+    min-height: 200px;
+    outline: none;
+    line-height: 1.6;
+}
+
+.editable-plan:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-style: solid;
+}
+
+.editable-plan h3 {
+    color: var(--accent-color);
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.editable-plan ul {
+    margin-left: 20px;
+}
