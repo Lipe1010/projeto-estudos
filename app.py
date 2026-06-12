@@ -1,11 +1,15 @@
+import os
+import psycopg2
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import psycopg
+
 from werkzeug.security import generate_password_hash, check_password_hash
 import json
 
 app = Flask(__name__)
 
+load_dotenv()
 # Configuração do CORS para evitar bloqueios em requisições com JSON
 CORS(app, resources={r"/api/*": {"origins": "*"}}, handle_signals=True)
 
@@ -13,16 +17,41 @@ CORS(app, resources={r"/api/*": {"origins": "*"}}, handle_signals=True)
 DATABASE_URL = "postgresql://neondb_owner:npg_2z8FMOGwIAdu@ep-red-wildflower-aqk49lkw-pooler.c-8.us-east-1.aws.neon.tech/neondb?sslmode=require"
 
 # 1. Apague a linha DATABASE_URL antiga e coloque essa função atualizada no lugar:
+# def conectar_banco():
+#     return psycopg.connect(
+#         host="ep-red-wildflower-aqk49lkw-pooler.c-8.us-east-1.aws.neon.tech",
+#         port=5432,                          # Força a porta explicitamente para não virar 'None'
+#         user="neondb_owner",
+#         password="npg_2z8FMOGwIAdu",
+#         dbname="neondb",
+#         sslmode="require",                  # Exigido pela Neon para aceitar a conexão
+#         autocommit=True
+#     )
+
+
 def conectar_banco():
-    return psycopg.connect(
-        host="ep-red-wildflower-aqk49lkw-pooler.c-8.us-east-1.aws.neon.tech",
-        port=5432,                          # Força a porta explicitamente para não virar 'None'
-        user="neondb_owner",
-        password="npg_2z8FMOGwIAdu",
-        dbname="neondb",
-        sslmode="require",                  # Exigido pela Neon para aceitar a conexão
-        autocommit=True
-    )
+    try:
+        if os.getenv("PGHOST") == "localhost":
+            return psycopg2.connect(
+                host=os.getenv("PGHOST"),
+                database=os.getenv("PGDATABASE"),
+                user=os.getenv("PGUSER"),
+                password=os.getenv("PGPASSWORD"),
+                sslmode="disable",
+                channel_binding="disable"
+            )
+        else:
+            return psycopg2.connect(
+                host=os.getenv("PGHOST"),
+                database=os.getenv("PGDATABASE"),
+                user=os.getenv("PGUSER"),
+                password=os.getenv("PGPASSWORD"),
+                sslmode=os.getenv("PGSSLMODE"),
+                channel_binding=os.getenv("PGCHANNELBINDING")
+            )
+    except Exception as ex:
+        print(f'Erro ao conectar no banco de dados: {ex}')
+        return None
 
 # ==========================================
 # ROTA DE CADASTRO
