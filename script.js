@@ -30,7 +30,7 @@ if (registerForm) {
         const senha = document.getElementById('reg-senha').value;
 
         try {
-            const resposta = await fetch('http://127.0.0.1:5001/api/cadastro', {
+            const resposta = await fetch('https://projeto-estudos.onrender.com/api/cadastro', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ nome, email, senha })
@@ -59,7 +59,7 @@ if (loginForm) {
         const senha = document.getElementById('login-senha').value;
 
         try {
-            const resposta = await fetch('http://127.0.0.1:5001/api/login', {
+            const resposta = await fetch('https://projeto-estudos.onrender.com/api/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, senha })
